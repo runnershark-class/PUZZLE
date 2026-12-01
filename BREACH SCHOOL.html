@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>NODE-04 // BREACH</title>
+<style>
+*{box-sizing:border-box}body{background:#09090b;color:#e4e4e7;font-family:monospace;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;padding:12px}
+.p{width:680px;background:#111115;border:2px solid #27272a;border-radius:8px;padding:18px}
+.hd{display:flex;justify-content:space-between;border-bottom:1px solid #27272a;padding-bottom:10px;margin-bottom:14px}
+.bg{padding:3px 8px;border-radius:4px;font-size:12px;font-weight:bold;background:#450a0a;color:#f87171;border:1px solid #ef4444}
+.bg.ok{background:#052e16;color:#4ade80;border-color:#22c55e}
+.ly{background:#18181b;border:1px solid #27272a;border-radius:6px;padding:12px;margin-bottom:12px}
+.ly.off{opacity:.35;pointer-events:none}h3{margin:0 0 8px;font-size:14px;color:#38bdf8}
+.pkt{background:#09090b;border:1px solid #27272a;padding:8px;font-size:12px;color:#a1a1aa;margin-bottom:8px;line-height:1.5}
+.hl{color:#facc15}.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.sw{background:#27272a;color:#fff;border:1px solid #3f3f46;padding:8px 0;font-family:inherit;font-weight:bold;border-radius:4px;cursor:pointer}
+.sw.on{background:#14532d;border-color:#22c55e;color:#4ade80}
+.rls{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:11px;margin-bottom:10px}
+.rl{padding:5px;border-radius:4px;background:#27272a;color:#f87171}.rl.ok{background:#052e16;color:#4ade80;border:1px solid #22c55e}
+input{background:#09090b;border:1px solid #3f3f46;color:#fff;padding:6px 10px;font-family:inherit;border-radius:4px;width:210px}
+button.ex{background:#38bdf8;color:#09090b;border:none;padding:6px 14px;font-family:inherit;font-weight:bold;border-radius:4px;cursor:pointer}
+button.ex:disabled{opacity:.4;cursor:not-allowed}
+#out{display:none;background:#052e16;border:2px solid #22c55e;color:#facc15;padding:12px;border-radius:6px;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="p">
+  <div class="hd"><strong>NODE-04 // INTRUSION COUNTERMEASURE</strong><span id="bg" class="bg">LOCKED</span></div>
+  <div class="ly" id="l1">
+    <h3>[01] PACKET SNIFFER — DECODE ADMIN PORT</h3>
+    <div class="pkt">PKT_01 | 192.168.1.14:443 -> 10.0.0.5:8080 | ACK<br>PKT_02 | 10.0.4.99:<span class="hl">????</span> -> 10.0.0.5:8080 | PAYLOAD: <span class="hl" id="b64"></span><br>PKT_03 | 192.168.1.02:53 -> 10.0.0.5:8080 | UDP</div>
+    <input id="i1" placeholder="Port number..."><button class="ex" onclick="c1()">VERIFY</button><span id="m1" style="margin-left:8px;font-size:12px"></span>
+  </div>
+  <div class="ly off" id="l2">
+    <h3>[02] 10-BIT LOGIC MATRIX — SATISFY ALL 6 CONSTRAINTS</h3>
+    <div id="eq" style="font-size:12px;color:#a1a1aa;line-height:1.55"></div>
+    <div class="sws" id="swr"></div>
+    <div class="rls"><div class="rl" id="r1">C1:?</div><div class="rl" id="r2">C2:?</div><div class="rl" id="r3">C3:?</div><div class="rl" id="r4">C4:?</div><div class="rl" id="r5">C5:?</div><div class="rl" id="r6">C6:?</div></div>
+    <button class="ex" id="tb" onclick="c2()">TEST CIRCUIT</button><span id="m2" style="margin-left:8px;font-size:12px"></span>
+  </div>
+  <div class="ly off" id="l3">
+    <h3>[03] ROOT OVERRIDE — COMPUTE SESSION KEY</h3>
+    <div style="font-size:12px;color:#a1a1aa;margin-bottom:8px">Formula: <span class="hl" id="fm"></span> (S1=MSB .. S10=LSB)</div>
+    <input id="i3" placeholder="Session key..."><button class="ex" onclick="c3()">OVERRIDE</button><span id="m3" style="margin-left:8px;font-size:12px"></span>
+  </div>
+    <div id="out" style="text-align:center;"><strong>*PAWS AT YOU* YOU BEAT IT</strong><br><br><img src="https://gstatic.com" alt="Victory Cat" style="max-width:260px;border-radius:8px;border:1px solid #22c55e;" /></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),port=Math.floor(1000+Math.random()*9000),mult=Math.floor(2+Math.random()*4);
+$("b64").textContent=btoa(String(port));$("fm").textContent=`(ADMIN_PORT + 10BIT_BINARY_VALUE) * ${mult}`;
+function c1(){if($("i1").value.trim()===String(port)){$("m1").textContent="OK";$("m1").style.color="#4ade80";$("l2").classList.remove("off")}else{$("m1").textContent="ERR";$("m1").style.color="#f87171"}}
+const sw=Array(10).fill(0);let cd=0;
+sw.forEach((_,i)=>{const b=document.createElement("button");b.className="sw";b.textContent=`S${i+1}:0`;b.onclick=()=>{sw.splice(i,1,sw.at(i)?0:1);b.textContent=`S${i+1}:${sw.at(i)}`;b.classList.toggle("on",sw.at(i)===1)};$("swr").appendChild(b)});
+let tgt=Array.from({length:10},()=>Math.random()<.5?1:0),pop=tgt.reduce((a,b)=>a+b,0);
+while(pop<4||pop>7){tgt=Array.from({length:10},()=>Math.random()<.5?1:0);pop=tgt.reduce((a,b)=>a+b,0)}
+const op=(o,a,b)=>o==="AND"?a&b:o==="OR"?a|b:o==="XOR"?a^b:o==="XNOR"?+(a===b):+!(a&b);
+const ops=Array.of("AND","OR","XOR","XNOR","NAND"),cs=Array();
+const pk=ex=>{let n=Math.floor(Math.random()*10);while(ex.includes(n))n=Math.floor(Math.random()*10);return n};
+for(let c=0;c<5;c++){const i1=(c*2)%10,i2=pk(Array.of(i1)),i3=pk(Array.of(i1,i2));let vp=null;for(const o1 of ops.slice().sort(()=>Math.random()-.5)){for(const o2 of ops.slice().sort(()=>Math.random()-.5)){if(op(o2,op(o1,tgt.at(i1),tgt.at(i2)),tgt.at(i3))===1){vp={o1,o2};break}}if(vp)break}cs.push({i1,i2,i3,o1:vp.o1,o2:vp.o2,t:`C${c+1}: (S${i1+1} ${vp.o1} S${i2+1}) ${vp.o2} S${i3+1} = 1`})}
+$("eq").innerHTML=cs.map(c=>c.t).join("<br>")+`<br>C6: POPCOUNT(S1..S10) === ${pop}`;
+function c2(){if(cd)return;const rs=cs.map(c=>op(c.o2,op(c.o1,sw.at(c.i1),sw.at(c.i2)),sw.at(c.i3)));rs.push(+(sw.reduce((a,b)=>a+b,0)===pop));rs.forEach((v,i)=>{const e=$(`r${i+1}`);e.textContent=`C${i+1}:${v}`;e.classList.toggle("ok",v===1)});if(rs.every(v=>v===1)){$("m2").textContent="ALIGNED";$("m2").style.color="#4ade80";$("l3").classList.remove("off")}else{cd=1;$("tb").disabled=1;let t=5;$("m2").style.color="#f87171";$("m2").textContent=`LOCKOUT (${t}s)`;const iv=setInterval(()=>{t--;if(t<=0){clearInterval(iv);cd=0;$("tb").disabled=0;$("m2").textContent="READY";$("m2").style.color="#a1a1aa"}else $("m2").textContent=`LOCKOUT (${t}s)`},1000)}}
+function c3(){if(parseInt($("i3").value.trim(),10)===(port+parseInt(sw.join(""),2))*mult){$("m3").textContent="ACCEPTED";$("m3").style.color="#4ade80";$("bg").textContent="BREACHED";$("bg").classList.add("ok");$("out").style.display="block"}else{$("m3").textContent="MISMATCH";$("m3").style.color="#f87171"}}
+</script>
+</body>
+</html>
